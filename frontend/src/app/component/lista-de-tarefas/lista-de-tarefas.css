@@ -1,0 +1,163 @@
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-image: url('https://images.pexels.com/photos/8470830/pexels-photo-8470830.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  font-family: sans-serif;
+}
+
+.todo-container {
+  max-width: 600px;
+  margin: 60px auto;
+  padding: 25px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.input-group input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.input-group button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.input-group button:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  transition: background 0.3s;
+  min-height: 40px;
+}
+
+.task-list li:hover {
+  background: rgba(0, 123, 255, 0.08);
+  border-radius: 5px;
+}
+
+.task-list li.done .task-title {
+  text-decoration: line-through;
+  color: #6c757d;
+}
+
+.task-title {
+  flex: 1;
+  padding: 5px;
+}
+
+/* Estilos para modo de edição */
+.edit-mode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.edit-input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 2px solid #007bff;
+  border-radius: 4px;
+  font-size: 14px;
+  outline: none;
+}
+
+.edit-input:focus {
+  border-color: #0056b3;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* Botões de ação */
+.action-buttons {
+  display: flex;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.edit-btn, .delete-btn, .save-btn, .cancel-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 5px 8px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.edit-btn {
+  color: #28a745;
+}
+
+.edit-btn:hover {
+  background-color: rgba(40, 167, 69, 0.1);
+  transform: scale(1.1);
+}
+
+.delete-btn {
+  color: #dc3545;
+}
+
+.delete-btn:hover {
+  background-color: rgba(220, 53, 69, 0.1);
+  transform: scale(1.1);
+}
+
+.save-btn {
+  color: #28a745;
+  background-color: rgba(40, 167, 69, 0.1);
+}
+
+.save-btn:hover {
+  background-color: rgba(40, 167, 69, 0.2);
+  transform: scale(1.1);
+}
+
+.cancel-btn {
+  color: #6c757d;
+  background-color: rgba(108, 117, 125, 0.1);
+}
+
+.cancel-btn:hover {
+  background-color: rgba(108, 117, 125, 0.2);
+  transform: scale(1.1);
+}
+

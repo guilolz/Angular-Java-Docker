@@ -1,0 +1,38 @@
+<div class="todo-container">
+  <h1>Minha Lista de Tarefas</h1>
+
+  <div class="input-group">
+    <input type="text" placeholder="Nova tarefa..." [(ngModel)]="newTask" (keyup.enter)="addTask()">
+    <button (click)="addTask()">Adicionar</button>
+    <button [routerLink]="['/home']">Voltar para Home</button>
+  </div>
+
+  <ul class="task-list">
+    <li *ngFor="let task of tasks; let i = index" [class.done]="task.done">
+      <input type="checkbox" [checked]="task.done" (change)="toggleDone(i)">
+      
+      <!-- Modo de visualização normal -->
+      <span *ngIf="!isEditing(task)" class="task-title">{{ task.title }}</span>
+      
+      <!-- Modo de edição -->
+      <div *ngIf="isEditing(task)" class="edit-mode">
+        <input 
+          type="text" 
+          [(ngModel)]="editingTaskTitle" 
+          (keyup.enter)="saveEdit(i)"
+          (keyup.escape)="cancelEdit()"
+          class="edit-input"
+          #editInput>
+        <button (click)="saveEdit(i)" class="save-btn">✓</button>
+        <button (click)="cancelEdit()" class="cancel-btn">✗</button>
+      </div>
+      
+      <!-- Botões de ação -->
+      <div class="action-buttons">
+        <button *ngIf="!isEditing(task)" (click)="startEdit(i)" class="edit-btn">✏️</button>
+        <button (click)="removeTask(i)" class="delete-btn">🗑</button>
+      </div>
+    </li>
+  </ul>
+</div>
+

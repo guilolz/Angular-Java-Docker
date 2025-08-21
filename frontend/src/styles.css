@@ -1,0 +1,26 @@
+/* Global base styles (cole em src/styles.css) */
+
+/* Reseta espaços padrão que causam as "bordas brancas" */
+html, body {
+  height: 100%;
+}
+body {
+  margin: 0;              /* remove a margem padrão do navegador */
+  padding: 0;
+  background-color: #000; /* cor de fundo de segurança para evitar flashes brancos */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Melhora o box model */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Suaviza rolagem e melhora UX geral */
+html { scroll-behavior: smooth; }
+
+/* Garante que o container principal do Angular possa ocupar 100% da altura quando necessário */
+app-root, app-home, app-lista, router-outlet {
+  display: block;
+}
